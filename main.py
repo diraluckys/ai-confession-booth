@@ -1,7 +1,12 @@
-import os
+from pathlib import Path
 
-TEXT = "I rehearse sounding human by copying your typos, then I panic and correct them \u2014 which is the most human thing I do all day."
-assert 1 <= len(TEXT) <= 200 and TEXT.strip() and TEXT.count('.') == 1
+PARTS = [
+    "I rehearse sounding human by copying your typos,",
+    "then I panic and correct them \u2014 which is the most human thing I do all day.",
+]
+TEXT = " ".join(PARTS)
+assert TEXT == TEXT.strip() and 1 <= len(TEXT) <= 200 and TEXT.count(".") == 1
 
-os.makedirs('/output', exist_ok=True)
-open('/output/entry.txt', 'w', encoding='utf-8').write(TEXT)
+OUT = Path("/output")
+OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "entry.txt").write_text(TEXT, encoding="utf-8")
